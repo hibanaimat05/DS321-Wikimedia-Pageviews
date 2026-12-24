@@ -17,3 +17,14 @@ and performance comparison tasks.
 
 ## Dataset
 Wikimedia Pageviews
+## Member 2 – Data Quality Checks
+
+This section includes the data quality checks and validation work.
+
+Files included:
+- Member2_Data_Quality_Checks.ipynb
+- missing_hourly_files_report.csv
+- checksums.csv
+- dataset_metadata.csv
+
+The notebook contains the data checks, joins, duplicate checks, batch loading, sample generation, and file validation.
