@@ -1,0 +1,6 @@
+filename,format,row_count,first_date,last_date,size_bytes
+enwiki_daily.parquet,Parquet,33774421,2026-11-01 00:00:00,2026-11-05 00:00:00,386644486
+sample_100K.parquet,Parquet,100000,2026-11-01 00:00:00,2026-11-05 00:00:00,1372330
+sample_1M.parquet,Parquet,1000000,2026-11-01 00:00:00,2026-11-05 00:00:00,13722569
+batch_load_1.parquet,Parquet,33774421,2026-11-01 00:00:00,2026-11-05 00:00:00,309920261
+batch_load_2.parquet,Parquet,33774421,2026-11-01 00:00:00,2026-11-05 00:00:00,309920261
