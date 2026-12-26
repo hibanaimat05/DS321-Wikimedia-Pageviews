@@ -72,28 +72,30 @@ Other statuses are reported without assuming successful verification.
 
 - For 100K, Pandas was approximately 6.03 times faster than Spark.- For 1M, Pandas was approximately 3.83 times faster than Spark.
 
-### 10. File Audit
+## 10. File Audit
 
-| file | status | path |
-| --- | --- | --- |
-| sample_100K.parquet | FOUND | /content/drive/MyDrive/DS321_Member2/sample_100K.parquet |
-| sample_1M.parquet | FOUND | /content/drive/MyDrive/DS321_Member2/sample_1M.parquet |
-| sample_100K_ids.parquet | FOUND | /content/drive/MyDrive/DS321_Member2/sample_100K_ids.parquet |
-| sample_1M_ids.parquet | FOUND | /content/drive/MyDrive/DS321_Member2/sample_1M_ids.parquet |
-| spark_results_100K.parquet | MISSING |  |
-| spark_results_1M.parquet | MISSING |  |
-| benchmark_timings.csv | MISSING |  |
-| performance_summary.csv | MISSING |  |
-| pandas_spark_comparison.csv | MISSING |  |
-| sample_checksums.csv | FOUND | /content/drive/MyDrive/DS321_Member2/checksums.csv |
-| spark_metadata.json | MISSING |  |
+The final file audit was completed successfully.
 
-Audit note: The following input files were not found during the audit: spark_results_100K.parquet, spark_results_1M.parquet, benchmark_timings.csv, performance_summary.csv, pandas_spark_comparison.csv, spark_metadata.json
+| File | Status |
+|---|---|
+| sample_100K.parquet | FOUND |
+| sample_1M.parquet | FOUND |
+| sample_100K_ids.parquet | FOUND |
+| sample_1M_ids.parquet | FOUND |
+| spark_results_100K.parquet | FOUND |
+| spark_results_1M.parquet | FOUND |
+| benchmark_timings.csv | FOUND |
+| performance_summary.csv | FOUND |
+| pandas_spark_comparison.csv | FOUND |
+| sample_checksums.csv | FOUND |
+| spark_metadata.json | FOUND |
 
-Important: If raw Spark or benchmark input files are missing,
-previously saved comparison outputs must not be treated as
-independently revalidated in the current run.
+**Audit Summary:**
+- Expected files: 11
+- Found files: 11
+- Missing files: 0
 
+All required files were found successfully.
 ### 11. Reproducibility
 
 - Sample files are stored separately in Google Drive.
