@@ -111,14 +111,11 @@ The sample Parquet files are hosted on Google Drive due to their large file size
 
 | File | Google Drive Link |
 |---|---|
-| sample_100K.parquet | [Open File](https://drive.google.com/file/d/1HnTQLFhCCtlvuXtabaj7JQVBCEMOOvrc/view?usp=drive_link) |
-| sample_100K_ids.parquet | [Open File](https://drive.google.com/file/d/1wape506QC69G366sCZPnALxCgtHSdqce/view?usp=drive_link) |
-| sample_1M.parquet | [Open File](https://drive.google.com/file/d/15am3x_rIWAIgLSuPVISyR5eFolzAXeh_/view?usp=drive_link) |
-| sample_1M_ids.parquet | [Open File](https://drive.google.com/file/d/1S3oMWQgD2fDwwZKq_HHFryryZ7CN_9cB/view?usp=drive_link) |
+| sample_100K.parquet | [Open File](https://drive.google.com/file/d/1HnTQLFhCCtlvuXtabaj7JQVBCEMOOvrc/view) |
+| sample_100K_ids.parquet | [Open File](https://drive.google.com/file/d/1wape506QC69G366sCZPnALxCgtHSdqce/view) |
+| sample_1M.parquet | [Open File](https://drive.google.com/file/d/15am3x_rIWAIgLSuPVISyR5eFolzAXeh_/view) |
+| sample_1M_ids.parquet | [Open File](https://drive.google.com/file/d/1S3oMWQgD2fDwwZKq_HHFryryZ7CN_9cB/view) |
 
 **Access Permission:** Anyone with the link – Viewer.
 
-These files are stored separately from the GitHub repository to avoid uploading large Parquet datasets directly to GitHub.
-the Phase 2 validation and benchmarking process.
-Missing or unverified results are explicitly identified
-rather than replaced with estimated values.
+The original Parquet files are stored separately on Google Drive due to their large file sizes.
