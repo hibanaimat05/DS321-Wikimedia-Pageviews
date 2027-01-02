@@ -1,0 +1,315 @@
+Transcript started, output file is results.txt
+ Container ds321-configsvr Starting 
+ Container ds321-shard1 Starting 
+ Container ds321-shard2 Starting 
+ Container ds321-configsvr Started 
+ Container ds321-shard1 Started 
+ Container ds321-shard2 Started 
+ Container ds321-mongos Starting 
+ Container ds321-mongos Started 
+already initialized
+config ready
+true
+already initialized
+shard1 ready
+true
+already initialized
+shard2 ready
+true
+ALREADY_LOADED
+
+########## compare_spark.py ##########
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/.ivy2/cache
+The jars for the packages stored in: /tmp/.ivy2/jars
+org.mongodb.spark#mongo-spark-connector_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-24969e2c-c29a-4aaf-b8a8-9a62050a32b2;1.0
+	confs: [default]
+	found org.mongodb.spark#mongo-spark-connector_2.12;10.4.0 in central
+	found org.mongodb#mongodb-driver-sync;5.1.4 in central
+	[5.1.4] org.mongodb#mongodb-driver-sync;[5.1.1,5.1.99)
+	found org.mongodb#bson;5.1.4 in central
+	found org.mongodb#mongodb-driver-core;5.1.4 in central
+	found org.mongodb#bson-record-codec;5.1.4 in central
+downloading https://repo1.maven.org/maven2/org/mongodb/spark/mongo-spark-connector_2.12/10.4.0/mongo-spark-connector_2.12-10.4.0.jar ...
+	[SUCCESSFUL ] org.mongodb.spark#mongo-spark-connector_2.12;10.4.0!mongo-spark-connector_2.12.jar (363ms)
+downloading https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/5.1.4/mongodb-driver-sync-5.1.4.jar ...
+	[SUCCESSFUL ] org.mongodb#mongodb-driver-sync;5.1.4!mongodb-driver-sync.jar (190ms)
+downloading https://repo1.maven.org/maven2/org/mongodb/bson/5.1.4/bson-5.1.4.jar ...
+	[SUCCESSFUL ] org.mongodb#bson;5.1.4!bson.jar (349ms)
+downloading https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-core/5.1.4/mongodb-driver-core-5.1.4.jar ...
+	[SUCCESSFUL ] org.mongodb#mongodb-driver-core;5.1.4!mongodb-driver-core.jar (926ms)
+downloading https://repo1.maven.org/maven2/org/mongodb/bson-record-codec/5.1.4/bson-record-codec-5.1.4.jar ...
+	[SUCCESSFUL ] org.mongodb#bson-record-codec;5.1.4!bson-record-codec.jar (98ms)
+:: resolution report :: resolve 9496ms :: artifacts dl 1941ms
+	:: modules in use:
+	org.mongodb#bson;5.1.4 from central in [default]
+	org.mongodb#bson-record-codec;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-core;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-sync;5.1.4 from central in [default]
+	org.mongodb.spark#mongo-spark-connector_2.12;10.4.0 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   5   |   5   |   5   |   0   ||   5   |   5   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-24969e2c-c29a-4aaf-b8a8-9a62050a32b2
+	confs: [default]
+	5 artifacts copied, 0 already retrieved (2522kB/58ms)
+27/01/02 13:10:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+27/01/02 13:10:38 INFO SparkContext: Running Spark version 3.5.3
+27/01/02 13:10:38 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+27/01/02 13:10:38 INFO SparkContext: Java version 11.0.24
+27/01/02 13:10:38 INFO ResourceUtils: ==============================================================
+27/01/02 13:10:38 INFO ResourceUtils: No custom resources configured for spark.driver.
+27/01/02 13:10:38 INFO ResourceUtils: ==============================================================
+27/01/02 13:10:38 INFO SparkContext: Submitted application: ID_Matching
+27/01/02 13:10:38 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+27/01/02 13:10:38 INFO ResourceProfile: Limiting resource is cpu
+27/01/02 13:10:38 INFO ResourceProfileManager: Added ResourceProfile id: 0
+27/01/02 13:10:39 INFO SecurityManager: Changing view acls to: spark
+27/01/02 13:10:39 INFO SecurityManager: Changing modify acls to: spark
+27/01/02 13:10:39 INFO SecurityManager: Changing view acls groups to: 
+27/01/02 13:10:39 INFO SecurityManager: Changing modify acls groups to: 
+27/01/02 13:10:39 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+27/01/02 13:10:39 INFO Utils: Successfully started service 'sparkDriver' on port 38569.
+27/01/02 13:10:39 INFO SparkEnv: Registering MapOutputTracker
+27/01/02 13:10:39 INFO SparkEnv: Registering BlockManagerMaster
+27/01/02 13:10:39 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+27/01/02 13:10:39 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+27/01/02 13:10:39 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+27/01/02 13:10:39 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-2d386227-42fe-457c-a56d-425e48e3e70b
+27/01/02 13:10:39 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+27/01/02 13:10:39 INFO SparkEnv: Registering OutputCommitCoordinator
+27/01/02 13:10:40 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+27/01/02 13:10:40 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+27/01/02 13:10:40 INFO SparkContext: Added JAR file:///tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar at spark://95946cc43645:38569/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO SparkContext: Added JAR file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar at spark://95946cc43645:38569/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO SparkContext: Added JAR file:///tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar at spark://95946cc43645:38569/jars/org.mongodb_bson-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO SparkContext: Added JAR file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar at spark://95946cc43645:38569/jars/org.mongodb_mongodb-driver-core-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO SparkContext: Added JAR file:///tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar at spark://95946cc43645:38569/jars/org.mongodb_bson-record-codec-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO SparkContext: Added file file:///tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar at file:///tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: Copying /tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar
+27/01/02 13:10:40 INFO SparkContext: Added file file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar at file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: Copying /tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_mongodb-driver-sync-5.1.4.jar
+27/01/02 13:10:40 INFO SparkContext: Added file file:///tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar at file:///tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: Copying /tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_bson-5.1.4.jar
+27/01/02 13:10:40 INFO SparkContext: Added file file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar at file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: Copying /tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_mongodb-driver-core-5.1.4.jar
+27/01/02 13:10:40 INFO SparkContext: Added file file:///tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar at file:///tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: Copying /tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_bson-record-codec-5.1.4.jar
+27/01/02 13:10:40 INFO Executor: Starting executor ID driver on host 95946cc43645
+27/01/02 13:10:40 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+27/01/02 13:10:40 INFO Executor: Java version 11.0.24
+27/01/02 13:10:40 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+27/01/02 13:10:40 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@553bba8b for default.
+27/01/02 13:10:40 INFO Executor: Fetching file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: /tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar has been previously copied to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_mongodb-driver-core-5.1.4.jar
+27/01/02 13:10:40 INFO Executor: Fetching file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: /tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar has been previously copied to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_mongodb-driver-sync-5.1.4.jar
+27/01/02 13:10:40 INFO Executor: Fetching file:///tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: /tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar has been previously copied to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_bson-record-codec-5.1.4.jar
+27/01/02 13:10:40 INFO Executor: Fetching file:///tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: /tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar has been previously copied to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar
+27/01/02 13:10:40 INFO Executor: Fetching file:///tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: /tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar has been previously copied to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_bson-5.1.4.jar
+27/01/02 13:10:40 INFO Executor: Fetching spark://95946cc43645:38569/jars/org.mongodb_mongodb-driver-core-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO TransportClientFactory: Successfully created connection to 95946cc43645/172.18.0.6:38569 after 40 ms (0 ms spent in bootstraps)
+27/01/02 13:10:40 INFO Utils: Fetching spark://95946cc43645:38569/jars/org.mongodb_mongodb-driver-core-5.1.4.jar to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/fetchFileTemp2036721284451220262.tmp
+27/01/02 13:10:40 INFO Utils: /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/fetchFileTemp2036721284451220262.tmp has been previously copied to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_mongodb-driver-core-5.1.4.jar
+27/01/02 13:10:40 INFO Executor: Adding file:/tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_mongodb-driver-core-5.1.4.jar to class loader default
+27/01/02 13:10:40 INFO Executor: Fetching spark://95946cc43645:38569/jars/org.mongodb_bson-record-codec-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: Fetching spark://95946cc43645:38569/jars/org.mongodb_bson-record-codec-5.1.4.jar to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/fetchFileTemp7836099338032685894.tmp
+27/01/02 13:10:40 INFO Utils: /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/fetchFileTemp7836099338032685894.tmp has been previously copied to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_bson-record-codec-5.1.4.jar
+27/01/02 13:10:40 INFO Executor: Adding file:/tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_bson-record-codec-5.1.4.jar to class loader default
+27/01/02 13:10:40 INFO Executor: Fetching spark://95946cc43645:38569/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: Fetching spark://95946cc43645:38569/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/fetchFileTemp3891721805360015264.tmp
+27/01/02 13:10:40 INFO Utils: /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/fetchFileTemp3891721805360015264.tmp has been previously copied to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar
+27/01/02 13:10:40 INFO Executor: Adding file:/tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar to class loader default
+27/01/02 13:10:40 INFO Executor: Fetching spark://95946cc43645:38569/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: Fetching spark://95946cc43645:38569/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/fetchFileTemp12750644245921815464.tmp
+27/01/02 13:10:40 INFO Utils: /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/fetchFileTemp12750644245921815464.tmp has been previously copied to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_mongodb-driver-sync-5.1.4.jar
+27/01/02 13:10:40 INFO Executor: Adding file:/tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_mongodb-driver-sync-5.1.4.jar to class loader default
+27/01/02 13:10:40 INFO Executor: Fetching spark://95946cc43645:38569/jars/org.mongodb_bson-5.1.4.jar with timestamp 1798895438770
+27/01/02 13:10:40 INFO Utils: Fetching spark://95946cc43645:38569/jars/org.mongodb_bson-5.1.4.jar to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/fetchFileTemp818574881697211205.tmp
+27/01/02 13:10:40 INFO Utils: /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/fetchFileTemp818574881697211205.tmp has been previously copied to /tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_bson-5.1.4.jar
+27/01/02 13:10:40 INFO Executor: Adding file:/tmp/spark-0428aef7-c0fa-4ec9-98d2-4287e7c69ef4/userFiles-d254fd88-86e3-437a-afdf-813e9e438fda/org.mongodb_bson-5.1.4.jar to class loader default
+27/01/02 13:10:40 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43427.
+27/01/02 13:10:40 INFO NettyBlockTransferService: Server created on 95946cc43645:43427
+27/01/02 13:10:40 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+27/01/02 13:10:40 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 95946cc43645, 43427, None)
+27/01/02 13:10:40 INFO BlockManagerMasterEndpoint: Registering block manager 95946cc43645:43427 with 434.4 MiB RAM, BlockManagerId(driver, 95946cc43645, 43427, None)
+27/01/02 13:10:40 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 95946cc43645, 43427, None)
+27/01/02 13:10:40 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 95946cc43645, 43427, None)
+
+========== Source / Spark / MongoDB ==========
+Spark records                       10000
+MongoDB records                     10000
+Spark distinct IDs                  10000
+MongoDB distinct IDs                10000
+IDs missing in MongoDB              0
+IDs missing in Spark                0
+Rows different (Spark -> MongoDB)   0
+Rows different (MongoDB -> Spark)   0
+RESULT: MATCH
+==============================================
+
+
+########## agg_compare.py ##########
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/.ivy2/cache
+The jars for the packages stored in: /tmp/.ivy2/jars
+org.mongodb.spark#mongo-spark-connector_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-9ed41a52-c2e8-410e-80b3-32eaece01102;1.0
+	confs: [default]
+	found org.mongodb.spark#mongo-spark-connector_2.12;10.4.0 in central
+	found org.mongodb#mongodb-driver-sync;5.1.4 in central
+	[5.1.4] org.mongodb#mongodb-driver-sync;[5.1.1,5.1.99)
+	found org.mongodb#bson;5.1.4 in central
+	found org.mongodb#mongodb-driver-core;5.1.4 in central
+	found org.mongodb#bson-record-codec;5.1.4 in central
+downloading https://repo1.maven.org/maven2/org/mongodb/spark/mongo-spark-connector_2.12/10.4.0/mongo-spark-connector_2.12-10.4.0.jar ...
+	[SUCCESSFUL ] org.mongodb.spark#mongo-spark-connector_2.12;10.4.0!mongo-spark-connector_2.12.jar (362ms)
+downloading https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/5.1.4/mongodb-driver-sync-5.1.4.jar ...
+	[SUCCESSFUL ] org.mongodb#mongodb-driver-sync;5.1.4!mongodb-driver-sync.jar (200ms)
+downloading https://repo1.maven.org/maven2/org/mongodb/bson/5.1.4/bson-5.1.4.jar ...
+	[SUCCESSFUL ] org.mongodb#bson;5.1.4!bson.jar (431ms)
+downloading https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-core/5.1.4/mongodb-driver-core-5.1.4.jar ...
+	[SUCCESSFUL ] org.mongodb#mongodb-driver-core;5.1.4!mongodb-driver-core.jar (874ms)
+downloading https://repo1.maven.org/maven2/org/mongodb/bson-record-codec/5.1.4/bson-record-codec-5.1.4.jar ...
+	[SUCCESSFUL ] org.mongodb#bson-record-codec;5.1.4!bson-record-codec.jar (92ms)
+:: resolution report :: resolve 9843ms :: artifacts dl 1984ms
+	:: modules in use:
+	org.mongodb#bson;5.1.4 from central in [default]
+	org.mongodb#bson-record-codec;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-core;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-sync;5.1.4 from central in [default]
+	org.mongodb.spark#mongo-spark-connector_2.12;10.4.0 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   5   |   5   |   5   |   0   ||   5   |   5   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-9ed41a52-c2e8-410e-80b3-32eaece01102
+	confs: [default]
+	5 artifacts copied, 0 already retrieved (2522kB/38ms)
+27/01/02 13:11:14 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+27/01/02 13:11:15 INFO SparkContext: Running Spark version 3.5.3
+27/01/02 13:11:15 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+27/01/02 13:11:15 INFO SparkContext: Java version 11.0.24
+27/01/02 13:11:15 INFO ResourceUtils: ==============================================================
+27/01/02 13:11:15 INFO ResourceUtils: No custom resources configured for spark.driver.
+27/01/02 13:11:15 INFO ResourceUtils: ==============================================================
+27/01/02 13:11:15 INFO SparkContext: Submitted application: Filtered_Aggregation
+27/01/02 13:11:15 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+27/01/02 13:11:15 INFO ResourceProfile: Limiting resource is cpu
+27/01/02 13:11:15 INFO ResourceProfileManager: Added ResourceProfile id: 0
+27/01/02 13:11:15 INFO SecurityManager: Changing view acls to: spark
+27/01/02 13:11:15 INFO SecurityManager: Changing modify acls to: spark
+27/01/02 13:11:15 INFO SecurityManager: Changing view acls groups to: 
+27/01/02 13:11:15 INFO SecurityManager: Changing modify acls groups to: 
+27/01/02 13:11:15 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+27/01/02 13:11:16 INFO Utils: Successfully started service 'sparkDriver' on port 46533.
+27/01/02 13:11:16 INFO SparkEnv: Registering MapOutputTracker
+27/01/02 13:11:16 INFO SparkEnv: Registering BlockManagerMaster
+27/01/02 13:11:16 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+27/01/02 13:11:16 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+27/01/02 13:11:16 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+27/01/02 13:11:16 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-30657381-334a-4c1e-bc2b-e75e4d395820
+27/01/02 13:11:16 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+27/01/02 13:11:16 INFO SparkEnv: Registering OutputCommitCoordinator
+27/01/02 13:11:16 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+27/01/02 13:11:16 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+27/01/02 13:11:16 INFO SparkContext: Added JAR file:///tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar at spark://de03ebc822a1:46533/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar with timestamp 1798895475676
+27/01/02 13:11:16 INFO SparkContext: Added JAR file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar at spark://de03ebc822a1:46533/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:16 INFO SparkContext: Added JAR file:///tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar at spark://de03ebc822a1:46533/jars/org.mongodb_bson-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:16 INFO SparkContext: Added JAR file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar at spark://de03ebc822a1:46533/jars/org.mongodb_mongodb-driver-core-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:16 INFO SparkContext: Added JAR file:///tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar at spark://de03ebc822a1:46533/jars/org.mongodb_bson-record-codec-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:16 INFO SparkContext: Added file file:///tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar at file:///tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar with timestamp 1798895475676
+27/01/02 13:11:16 INFO Utils: Copying /tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar
+27/01/02 13:11:16 INFO SparkContext: Added file file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar at file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:16 INFO Utils: Copying /tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_mongodb-driver-sync-5.1.4.jar
+27/01/02 13:11:16 INFO SparkContext: Added file file:///tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar at file:///tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:16 INFO Utils: Copying /tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_bson-5.1.4.jar
+27/01/02 13:11:16 INFO SparkContext: Added file file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar at file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:16 INFO Utils: Copying /tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_mongodb-driver-core-5.1.4.jar
+27/01/02 13:11:16 INFO SparkContext: Added file file:///tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar at file:///tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:16 INFO Utils: Copying /tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_bson-record-codec-5.1.4.jar
+27/01/02 13:11:17 INFO Executor: Starting executor ID driver on host de03ebc822a1
+27/01/02 13:11:17 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+27/01/02 13:11:17 INFO Executor: Java version 11.0.24
+27/01/02 13:11:17 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+27/01/02 13:11:17 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4bec4824 for default.
+27/01/02 13:11:17 INFO Executor: Fetching file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:17 INFO Utils: /tmp/.ivy2/jars/org.mongodb_mongodb-driver-core-5.1.4.jar has been previously copied to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_mongodb-driver-core-5.1.4.jar
+27/01/02 13:11:17 INFO Executor: Fetching file:///tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:17 INFO Utils: /tmp/.ivy2/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar has been previously copied to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_mongodb-driver-sync-5.1.4.jar
+27/01/02 13:11:17 INFO Executor: Fetching file:///tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:17 INFO Utils: /tmp/.ivy2/jars/org.mongodb_bson-record-codec-5.1.4.jar has been previously copied to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_bson-record-codec-5.1.4.jar
+27/01/02 13:11:17 INFO Executor: Fetching file:///tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar with timestamp 1798895475676
+27/01/02 13:11:17 INFO Utils: /tmp/.ivy2/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar has been previously copied to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar
+27/01/02 13:11:17 INFO Executor: Fetching file:///tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:17 INFO Utils: /tmp/.ivy2/jars/org.mongodb_bson-5.1.4.jar has been previously copied to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_bson-5.1.4.jar
+27/01/02 13:11:17 INFO Executor: Fetching spark://de03ebc822a1:46533/jars/org.mongodb_bson-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:17 INFO TransportClientFactory: Successfully created connection to de03ebc822a1/172.18.0.6:46533 after 34 ms (0 ms spent in bootstraps)
+27/01/02 13:11:17 INFO Utils: Fetching spark://de03ebc822a1:46533/jars/org.mongodb_bson-5.1.4.jar to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/fetchFileTemp943312821431228444.tmp
+27/01/02 13:11:17 INFO Utils: /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/fetchFileTemp943312821431228444.tmp has been previously copied to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_bson-5.1.4.jar
+27/01/02 13:11:17 INFO Executor: Adding file:/tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_bson-5.1.4.jar to class loader default
+27/01/02 13:11:17 INFO Executor: Fetching spark://de03ebc822a1:46533/jars/org.mongodb_mongodb-driver-core-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:17 INFO Utils: Fetching spark://de03ebc822a1:46533/jars/org.mongodb_mongodb-driver-core-5.1.4.jar to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/fetchFileTemp5158063783059485092.tmp
+27/01/02 13:11:17 INFO Utils: /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/fetchFileTemp5158063783059485092.tmp has been previously copied to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_mongodb-driver-core-5.1.4.jar
+27/01/02 13:11:17 INFO Executor: Adding file:/tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_mongodb-driver-core-5.1.4.jar to class loader default
+27/01/02 13:11:17 INFO Executor: Fetching spark://de03ebc822a1:46533/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar with timestamp 1798895475676
+27/01/02 13:11:17 INFO Utils: Fetching spark://de03ebc822a1:46533/jars/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/fetchFileTemp294512309392384711.tmp
+27/01/02 13:11:17 INFO Utils: /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/fetchFileTemp294512309392384711.tmp has been previously copied to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar
+27/01/02 13:11:17 INFO Executor: Adding file:/tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb.spark_mongo-spark-connector_2.12-10.4.0.jar to class loader default
+27/01/02 13:11:17 INFO Executor: Fetching spark://de03ebc822a1:46533/jars/org.mongodb_bson-record-codec-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:17 INFO Utils: Fetching spark://de03ebc822a1:46533/jars/org.mongodb_bson-record-codec-5.1.4.jar to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/fetchFileTemp8458291461598172269.tmp
+27/01/02 13:11:17 INFO Utils: /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/fetchFileTemp8458291461598172269.tmp has been previously copied to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_bson-record-codec-5.1.4.jar
+27/01/02 13:11:17 INFO Executor: Adding file:/tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_bson-record-codec-5.1.4.jar to class loader default
+27/01/02 13:11:17 INFO Executor: Fetching spark://de03ebc822a1:46533/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar with timestamp 1798895475676
+27/01/02 13:11:17 INFO Utils: Fetching spark://de03ebc822a1:46533/jars/org.mongodb_mongodb-driver-sync-5.1.4.jar to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/fetchFileTemp10882704357195034468.tmp
+27/01/02 13:11:17 INFO Utils: /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/fetchFileTemp10882704357195034468.tmp has been previously copied to /tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_mongodb-driver-sync-5.1.4.jar
+27/01/02 13:11:17 INFO Executor: Adding file:/tmp/spark-eba09af6-f938-4cac-9034-b1a7f887bd89/userFiles-66058ce8-afc3-4d1d-85a6-e7e3dff660a7/org.mongodb_mongodb-driver-sync-5.1.4.jar to class loader default
+27/01/02 13:11:17 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36307.
+27/01/02 13:11:17 INFO NettyBlockTransferService: Server created on de03ebc822a1:36307
+27/01/02 13:11:17 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+27/01/02 13:11:17 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, de03ebc822a1, 36307, None)
+27/01/02 13:11:17 INFO BlockManagerMasterEndpoint: Registering block manager de03ebc822a1:36307 with 434.4 MiB RAM, BlockManagerId(driver, de03ebc822a1, 36307, None)
+27/01/02 13:11:17 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, de03ebc822a1, 36307, None)
+27/01/02 13:11:17 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, de03ebc822a1, 36307, None)
+=== Spark ===
++----------+-------+-----------+
+|day       |records|total_views|
++----------+-------+-----------+
+|2026-11-01|71     |72881.0    |
+|2026-11-02|71     |86952.0    |
+|2026-11-03|60     |26828.0    |
+|2026-11-04|81     |36409.0    |
+|2026-11-05|84     |36209.0    |
++----------+-------+-----------+
+
+=== MongoDB ===
++----------+-------+-----------+
+|day       |records|total_views|
++----------+-------+-----------+
+|2026-11-01|71     |72881.0    |
+|2026-11-02|71     |86952.0    |
+|2026-11-03|60     |26828.0    |
+|2026-11-04|81     |36409.0    |
+|2026-11-05|84     |36209.0    |
++----------+-------+-----------+
+
+Rows different (Spark -> MongoDB): 0
+Rows different (MongoDB -> Spark): 0
+RESULT: MATCH
+
+########## Shard counts ##########
+shard1RS : 5007
+shard2RS : 4993
+Shards: 2
+Total: 10000
+RESULT: PASS
+Transcript stopped, output file is C:\Users\Hunter\Downloads\DS321_PartB\DS321_PartB\results.txt
